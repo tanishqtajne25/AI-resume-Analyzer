@@ -97,6 +97,13 @@ async function loginUserController(req, res){
     })
 }
 
+
+/**
+ * @name logoutUserController
+ * @description logout a user by blacklisting the token
+ * @route GET /api/auth/logout
+ * @access Public
+ */
 async function logoutUserController(req, res){
     const token = req.cookies.token
 
@@ -110,8 +117,26 @@ async function logoutUserController(req, res){
     })
 }
 
+/**
+ * @name getMeController
+ * @description get the currently logged in user's information, expects a valid JWT token in the cookie, the token will be verified and decoded to get the user's information
+ * @access Private
+ */
+async function getMeController(req, res) {
+    const user = await userModel.findById(req.user.id)
+
+    res.status(200).json({
+        user:{
+            id: user._id,
+            username: user.username,
+            email: user.email
+        }
+    })
+}
+
 module.exports = {
     registerUserController,
     logoutUserController,
-    loginUserController
+    loginUserController,
+    getMeController
 }
