@@ -1,4 +1,5 @@
 const userModel = require("../models/user.model");
+const tokenBlacklistModel = require("../models/blacklist.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -94,10 +95,23 @@ async function loginUserController(req, res){
             email: user.email
         }
     })
+}
 
+async function logoutUserController(req, res){
+    const token = req.cookies.token
+
+    if(token){
+        await tokenBlacklistModel.create({ token }) // we add the token to the blacklist collection in the database, so that we can check if the token is blacklisted or not in the authentication middleware
+    }
+
+    res.clearCookie("token") // we clear the cookie from the client side, so that the user will have to login again to get a new token
+    res.status(200).json({
+        message: "User logged out successfully"
+    })
 }
 
 module.exports = {
     registerUserController,
+    logoutUserController,
     loginUserController
 }

@@ -17,4 +17,11 @@ authRouter.post("/register", authController.registerUserController);
  */
 authRouter.post("/login", authController.loginUserController);
 
+/**
+ * @route GET /api/auth/logout
+ * @description Logout a user by blacklisting the token, the token will be added to the blacklist collection in the database, and the cookie will be cleared
+ * @access Public
+ */
+authRouter.get("/logout", authController.logoutUserController);
+
 module.exports = authRouter;
