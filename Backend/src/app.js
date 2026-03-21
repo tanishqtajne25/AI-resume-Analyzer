@@ -2,8 +2,13 @@
 
 const express = require("express");
 const cookieParser = require("cookie-parser");
+const cors = require("cors");
 
 const app = express();
+app.use(cors({
+    origin: "http://localhost:5173", // frontend url
+    credentials: true // to allow cookies to be sent from the frontend to the backend
+}))
 
 app.use(express.json());
 app.use(cookieParser());
